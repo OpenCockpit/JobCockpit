@@ -6,7 +6,7 @@
     foregroundColorSelected: "$foregroundColorSelected"
     itemCornerRadiusSelected: "$radius_item"
     position: "0,0"
-    size: "$width,eval($height/80*80)"
+    size: "$width,$height/80*80"
     source: "list"
     converter: "COCTemplatedMultiContentEx"
     item:

@@ -1,9 +1,9 @@
 skin:
   children:
-    - xmlinc:
-        file: "globals.ymlinc"
+    - include:
+        file: "globals"
     - global:
         name: "buttons_dir"
         value: "/usr/lib/enigma2/python/Plugins/SystemPlugins/%PLUGIN%/skin/images/buttons"
-    - xmlinc:
-        file: "screen_JobCockpit.ymlinc"
+    - include:
+        file: "screen_JobCockpit"

@@ -2,14 +2,14 @@ screen:
   name: "JobCockpit"
   position: "fill"
   children:
-    - xmlinc:
-        file: "screenpart_Window.ymlinc"
+    - include:
+        file: "screenpart_Window"
         position: "center"
         width: "$window_large_width"
         height: "$window_large_height"
         window_inset_x: "$window_large_body_x"
-    - xmlinc:
-        file: "screenpart_JobCockpitBody.ymlinc"
+    - include:
+        file: "screenpart_JobCockpitBody"
         position: "$window_large_body_x,$window_large_body_y"
         width: "$window_large_body_width"
         height: "$window_large_body_height"
