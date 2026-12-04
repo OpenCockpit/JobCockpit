@@ -69,13 +69,23 @@ class JobCockpit(Screen):
         if job.status == Job.IN_PROGRESS:
             JobSupervisor.getInstance().getJobManager(plugin_id).AbortJob(job, force)
 
+    @staticmethod
+    def removeJob(job, plugin_id):
+        """Remove a job that does not run. One that still waits is told (cancelWaiting, if it has one): it may have made
+        something already, or go on without its job manager."""
+        if job.status == Job.NOT_STARTED:
+            cancel_waiting = getattr(job, "cancelWaiting", None)
+            if cancel_waiting:
+                cancel_waiting()
+        JobSupervisor.getInstance().getJobManager(plugin_id).RemoveJob(job)
+
     def execYellow(self):
         logger.info("...")
         self.update_timer.stop()
         for entry in self["list"].list:
             _name, _status, _progress, _info, job, plugin_id = entry
             if job.status == Job.NOT_STARTED:
-                self.job_supervisor.getJobManager(plugin_id).RemoveJob(job)
+                self.removeJob(job, plugin_id)
         self.updateList()
 
     def execGreen(self):
@@ -95,7 +105,7 @@ class JobCockpit(Screen):
             if job.status == Job.IN_PROGRESS:
                 self.job_supervisor.getJobManager(plugin_id).AbortJob(job)
             else:
-                self.job_supervisor.getJobManager(plugin_id).RemoveJob(job)
+                self.removeJob(job, plugin_id)
         self.updateList()
 
     def execBlue(self):
