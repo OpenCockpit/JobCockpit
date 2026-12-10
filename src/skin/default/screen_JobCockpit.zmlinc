@@ -1,0 +1,9 @@
+screen:
+  name: "JobCockpit"
+  children:
+    - include:
+        file: "screenpart_ScreenLarge"
+        position: "0,0"
+        width: "$width"
+        height: "$height"
+        content: "screenpart_JobCockpitBody"

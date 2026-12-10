@@ -1,0 +1,20 @@
+# The frame of a screen of the large size and its body: a screen_* file hands the body in as content=, the name
+# of the part (without extension) that is placed in the body rectangle of the frame. A screen of its own, like
+# screenpart_ConfigScreen: what the body places is relative to the frame it follows.
+screen:
+  name: "ScreenLarge"
+  children:
+    - param: {name: "content"}
+    - param: {name: "width"}
+    - param: {name: "height"}
+    - include:
+        file: "screenpart_Window"
+        position: "center"
+        width: "$window_large_width"
+        height: "$window_large_height"
+        window_inset_x: "$window_large_body_x"
+    - include:
+        file: "$content"
+        position: "$window_large_body_x,$window_large_body_y"
+        width: "$window_large_body_width"
+        height: "$window_large_body_height"
