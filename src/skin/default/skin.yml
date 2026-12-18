@@ -1,0 +1,9 @@
+skin:
+  children:
+    - include:
+        file: "globals"
+    - global:
+        name: "buttons_dir"
+        value: "/usr/lib/enigma2/python/Plugins/SystemPlugins/%PLUGIN%/skin/images/buttons"
+    - include:
+        file: "screen_JobCockpit"
