@@ -32,14 +32,14 @@
                             # state
                             - cell:
                                 children:
-                                  - text: {size: "200,e", font: "$md_body_small", flags: RT_HALIGN_LEFT|RT_VALIGN_CENTER, value: 1}
+                                  - text: {size: "200,100%", font: "$md_body_small", flags: RT_HALIGN_LEFT|RT_VALIGN_CENTER, value: 1}
                             # progress: a rounded bar on its track (a rounded bar draws neither its border nor its unfilled part, and
                             # needs its colours); round ends: half its height, like the other bars of the skin
                             - cell:
                                 children:
-                                  - rect: {position: "0,center", size: "e,20", backgroundColor: "md_surface_container_highest", backgroundColorSelected: "md_outline", cornerRadius: 10}
-                                  - progress: {position: "0,center", size: "e,20", value: -2, foreColor: "md_primary", foreColorSelected: "md_inverse_primary", cornerRadius: 10}
+                                  - rect: {position: "0,center", size: "100%,20", backgroundColor: "md_surface_container_highest", backgroundColorSelected: "md_outline", cornerRadius: 10}
+                                  - progress: {position: "0,center", size: "100%,20", value: -2, foreColor: "md_primary", foreColorSelected: "md_inverse_primary", cornerRadius: 10}
                             # percentage, at the end of the row
                             - cell:
                                 children:
-                                  - text: {position: "e-100,0", size: "100,e", font: "$md_body_small", flags: RT_HALIGN_RIGHT|RT_VALIGN_CENTER, value: 3}
+                                  - text: {position: "$cwidth-100,0", size: "100,100%", font: "$md_body_small", flags: RT_HALIGN_RIGHT|RT_VALIGN_CENTER, value: 3}
